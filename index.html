@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sara Hussien | Frontend Developer</title>
+<!-- English Font -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<!-- Arabic Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root {
+    /* Dark Mode (Default) */
+    --bg-main: #0a0612;
+    --bg-sec: #110a1f;
+    --card-bg: #160e2a;
+    --card-bg-light: #1e1338;
+    --text-main: #ffffff;
+    --text-muted: #a69fba;
+    --accent: #ff2a7a;
+    --accent-hover: #ff005d;
+    --accent-light: #ff73a8;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 42, 122, 0.3);
+    
+    --c-yellow: #ffc107;
+    --c-blue: #3b82f6;
+    --c-green: #10b981;
+    --nav-bg: rgba(10, 6, 18, 0.85);
+  }
+
+  body.light-mode {
+    --bg-main: #f8f9fa;
+    --bg-sec: #ffffff;
+    --card-bg: #ffffff;
+    --card-bg-light: #f1f3f5;
+    --text-main: #1a1a1a;
+    --text-muted: #6c757d;
+    --accent: #e6005c;
+    --border: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(230, 0, 92, 0.3);
+    --nav-bg: rgba(255, 255, 255, 0.9);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* RTL Support for Arabic */
+  [dir="rtl"] body {
+    font-family: 'Cairo', sans-serif;
+  }
+  [dir="rtl"] .hero-inner, [dir="rtl"] .about-inner { flex-direction: row-reverse; text-align: right; }
+  [dir="rtl"] .skills-content { flex-direction: row-reverse; text-align: right; }
+  [dir="rtl"] .hero-btns { justify-content: flex-end; }
+  [dir="rtl"] .nav-links { flex-direction: row-reverse; }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-main); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%; background: var(--nav-bg); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-weight: 800; font-size: 1.2rem; color: var(--text-main); text-decoration: none; border: 1px solid var(--border-strong); padding: 0.3rem 0.8rem; border-radius: 8px; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; transition: 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--text-main); }
+  .nav-links a.active { color: var(--accent); } /* Active Link Styling */
+  .nav-controls { display: flex; align-items: center; gap: 1rem; }
+  .icon-btn { width: 35px; height: 35px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text-main); cursor: pointer; transition: 0.2s; }
+  .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #fff !important; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: 0.2s; }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255, 42, 122, 0.4); }
+  .btn-outline { border: 1px solid var(--border-strong); color: var(--text-main); padding: 0.6rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.2s; }
+  .btn-outline:hover { background: rgba(255,42,122,0.1); border-color: var(--accent); }
+  
+  /* ─── COMMON ─── */
+  section { padding: 100px 5% 50px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-title { text-align: center; font-size: 2.2rem; font-weight: 800; margin-bottom: 3rem; }
+  .section-subtitle { display: block; text-align: center; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.5rem; }
+
+  /* ─── HERO ─── */
+  #home { min-height: 100vh; display: flex; align-items: center; background: radial-gradient(circle at center, var(--card-bg) 0%, var(--bg-main) 70%); }
+  .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: 100%; }
+  .hero-content { flex: 1; }
+  .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+  .hero-content h1 span { color: var(--accent); }
+  .hero-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; margin-bottom: 2rem; }
+  .socials { display: flex; gap: 1rem; }
+  .socials a { width: 40px; height: 40px; border-radius: 50%; background: var(--card-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-main); text-decoration: none; transition: 0.3s; }
+  .socials a:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+  
+  .hero-image { flex: 1; display: flex; justify-content: center; position: relative; }
+  .avatar-container { position: relative; width: 350px; height: 350px; border-radius: 50%; padding: 10px; background: linear-gradient(135deg, var(--accent), var(--bg-main)); box-shadow: 0 0 50px rgba(255, 42, 122, 0.2); animation: float 4s ease-in-out infinite; }
+  .avatar-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 5px solid var(--card-bg); }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--bg-sec); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .about-img { border-radius: 20px; overflow: hidden; border: 1px solid var(--border-strong); position: relative; }
+  .about-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,6,18,0.8), transparent); }
+  .about-text { color: var(--text-muted); font-size: 1.05rem; }
+
+  /* ─── SKILLS TABS ─── */
+  #skills { background: var(--bg-main); }
+  .skills-wrapper { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; }
+  .skills-tabs { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+  .tab-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+  .tab-btn.active, .tab-btn:hover { background: linear-gradient(135deg, var(--accent), #bf0045); color: #fff; border-color: transparent; box-shadow: 0 4px 15px rgba(255,42,122,0.3); }
+  
+  .skills-content { display: none; gap: 2rem; }
+  .skills-content.active { display: flex; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .skills-left { flex: 1; background: var(--card-bg-light); border-radius: 16px; padding: 2rem; border: 1px solid var(--border); }
+  .skills-left-icon { width: 50px; height: 50px; background: rgba(255,42,122,0.1); color: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+  .skills-left h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .skills-left p { color: var(--text-muted); font-size: 0.95rem; }
+  
+  .skills-right { flex: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .skill-item { background: var(--card-bg-light); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+  .skill-item-icon { width: 40px; height: 40px; background: rgba(255,42,122,0.1); color: var(--accent-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+  .skill-item h4 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .skill-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--bg-sec); }
+  .exp-grid { display: flex; flex-direction: column; gap: 2rem; max-width: 900px; margin: 0 auto; }
+  .exp-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .exp-header { background: linear-gradient(135deg, rgba(255,42,122,0.08), transparent); padding: 2rem; border-bottom: 1px solid var(--border); }
+  .exp-date { display: inline-block; background: rgba(255,255,255,0.05); padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; }
+  .exp-company { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+  .exp-role { font-size: 1.5rem; font-weight: 800; }
+  .exp-body { padding: 2rem; }
+  .car-item { margin-bottom: 1.2rem; }
+  .car-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+  .car-text { color: var(--text-muted); font-size: 0.9rem; }
+  .text-yellow { color: var(--c-yellow); } .text-blue { color: var(--c-blue); } .text-green { color: var(--c-green); }
+  .exp-techs { display: flex; gap: 0.5rem; flex-wrap: wrap; padding: 0 2rem 2rem; }
+  .tech-pill { background: rgba(255,42,122,0.08); border: 1px solid var(--border-strong); color: var(--accent-light); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--bg-main); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .srv-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: 0.3s; display: flex; flex-direction: column; }
+  .srv-card:hover { border-color: var(--accent); box-shadow: 0 10px 30px rgba(255,42,122,0.1); transform: translateY(-5px); }
+  .srv-icon { width: 50px; height: 50px; background: rgba(255,42,122,0.1); color: var(--accent); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem; }
+  .srv-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .srv-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; flex-grow: 1; }
+  .srv-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  .srv-pill { background: rgba(255,255,255,0.03); border: 1px solid var(--border); font-size: 0.75rem; padding: 0.3rem 0.8rem; border-radius: 8px; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem; }
+  .srv-pill i { color: var(--accent); }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--bg-sec); }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
+  .proj-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; transition: 0.3s; }
+  .proj-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+  .proj-img-wrap { width: 100%; height: 220px; background: var(--card-bg-light); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border-bottom: 1px solid var(--border); }
+  .proj-img-wrap img { width: 90%; height: auto; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: 0.3s; }
+  .proj-card:hover .proj-img-wrap img { transform: scale(1.05); }
+  .proj-body { padding: 1.8rem; }
+  .proj-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .proj-title { font-size: 1.3rem; font-weight: 800; }
+  .proj-links { display: flex; gap: 0.8rem; }
+  .proj-link { color: var(--text-main); background: rgba(255,255,255,0.05); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s; border: 1px solid var(--border); }
+  .proj-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .proj-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem; }
+  .proj-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .proj-tech span { font-size: 0.75rem; color: var(--accent-light); background: rgba(255,42,122,0.1); padding: 0.2rem 0.6rem; border-radius: 4px; }
+
+  /* ─── CONTACT FORM & CARDS ─── */
+  #contact { background: var(--bg-main); }
+  .contact-wrapper { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .contact-info { flex: 1; min-width: 300px; }
+  .contact-info p { color: var(--text-muted); margin-bottom: 2rem; }
+  
+  /* Make Contact cards interactive */
+  .c-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; background: var(--card-bg); padding: 1rem; border-radius: 12px; border: 1px solid var(--border); text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
+  .c-item:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255,42,122,0.1); }
+  .c-item i { width: 40px; height: 40px; background: rgba(255,42,122,0.1); color: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.3s; }
+  .c-item div h4 { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.2rem; }
+  .c-item div p { color: var(--text-main); font-weight: 600; margin: 0; }
+  
+  .contact-form { flex: 1.5; min-width: 300px; background: var(--card-bg); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--text-muted); }
+  .form-control { width: 100%; background: var(--card-bg-light); border: 1px solid var(--border); color: var(--text-main); padding: 0.8rem 1rem; border-radius: 8px; font-family: inherit; transition: 0.3s; }
+  .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,42,122,0.1); }
+  textarea.form-control { resize: vertical; min-height: 120px; }
+
+  /* ─── FOOTER ─── */
+  footer { background: var(--bg-sec); padding: 2rem 5%; text-align: center; border-top: 1px solid var(--border); }
+  footer p { color: var(--text-muted); font-size: 0.9rem; }
+  footer p span { color: var(--accent); font-weight: 600; }
+
+  /* ─── PRICING PAGE (Hidden by default) ─── */
+  #pricing-view { display: none; padding-top: 120px; background: var(--bg-main); min-height: 100vh; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 0 5% 50px; }
+  .price-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; position: relative; display: flex; flex-direction: column; }
+  .price-card.popular { border-color: var(--accent); background: linear-gradient(180deg, rgba(255,42,122,0.05), var(--card-bg)); transform: scale(1.02); }
+  .price-header { margin-bottom: 1.5rem; }
+  .price-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent); }
+  .price-val { font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; }
+  .price-val span { font-size: 0.9rem; color: var(--text-muted); }
+  .price-features { list-style: none; flex-grow: 1; margin-bottom: 2rem; }
+  .price-features li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; font-size: 0.9rem; }
+  .price-features li i.fa-check { color: var(--accent); }
+  .price-features li.disabled { color: var(--text-muted); opacity: 0.5; }
+  .price-features li.disabled i { color: inherit; }
+
+  /* Responsive */
+  @media(max-width: 900px) {
+    .hero-inner, .about-grid { flex-direction: column; text-align: center; }
+    [dir="rtl"] .hero-inner, [dir="rtl"] .about-grid { flex-direction: column; text-align: center; }
+    .hero-btns, [dir="rtl"] .hero-btns { justify-content: center; }
+    .socials { justify-content: center; }
+    .skills-content, [dir="rtl"] .skills-content { flex-direction: column; }
+    .nav-links { display: none; } /* Mobile menu toggle logic could be added here */
+  }
+</style>
+</head>
+<body>
+
+<!-- MAIN VIEW -->
+<div id="main-view">
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home" class="logo">Sara<span>•</span>H</a>
+    <ul class="nav-links">
+      <li><a href="#home" data-i18n="nav.home" class="active">Home</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="icon-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+      <button class="icon-btn" onclick="toggleLanguage()" style="font-weight:700; font-size:0.8rem;" id="lang-btn">AR</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="section-subtitle" style="text-align:left;" data-i18n="hero.subtitle">Welcome to my portfolio</span>
+        <h1 data-i18n="hero.title">Hi, I'm <span>Sara Hussien</span></h1>
+        <p class="hero-desc" data-i18n="hero.desc">
+          A passionate Frontend Developer based in Cairo, Egypt. Specializing in component-based architecture, modern frameworks like Angular and React.js, and crafting exceptional digital experiences.
+        </p>
+        <div class="hero-btns">
+          <a href="CV.pdf" download class="btn-primary" data-i18n="hero.btn1"><i class="fas fa-download"></i> Download CV</a>
+          <a href="#contact" class="btn-outline" data-i18n="hero.btn2">Contact Me</a>
+        </div>
+        <div class="socials">
+          <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="mailto:sara@example.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="avatar-container">
+          <img src="/images/9700_4_04.jpg" alt="Sara Avatar" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <span class="section-subtitle" data-i18n="about.subtitle">Get to know me</span>
+      <h2 class="section-title" data-i18n="about.title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-i18n="about.p1" style="margin-bottom: 1rem;">
+            I am a Frontend Developer with strong experience building responsive, user-friendly web applications using HTML, CSS, JavaScript, Angular, and React.js.
+          </p>
+          <p data-i18n="about.p2">
+            I am highly proficient in component-based architecture, state management, and clean code practices. I am deeply passionate about delivering high-quality user interfaces that meet modern web standards and leverage advanced performance optimization techniques.
+          </p>
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Coding" style="width:100%; display:block;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <span class="section-subtitle" data-i18n="skills.subtitle">My Tech Arsenal</span>
+      <h2 class="section-title" data-i18n="skills.title">Technical Skills</h2>
+      
+      <div class="skills-wrapper">
+        <div class="skills-tabs">
+          <button class="tab-btn active" onclick="openSkillTab('tab-frontend', this)"><i class="fas fa-laptop-code"></i> <span data-i18n="skills.tab1">Frontend</span></button>
+          <button class="tab-btn" onclick="openSkillTab('tab-ui', this)"><i class="fas fa-palette"></i> <span data-i18n="skills.tab2">UI & Styling</span></button>
+          <button class="tab-btn" onclick="openSkillTab('tab-tools', this)"><i class="fas fa-tools"></i> <span data-i18n="skills.tab3">Tools</span></button>
+          <button class="tab-btn" onclick="openSkillTab('tab-learning', this)"><i class="fas fa-seedling"></i> <span data-i18n="skills.tab4">Learning</span></button>
+        </div>
+
+        <!-- Frontend Tab -->
+        <div class="skills-content active" id="tab-frontend">
+          <div class="skills-left">
+            <div class="skills-left-icon"><i class="fas fa-code"></i></div>
+            <h3 data-i18n="skills.f.title">Frontend Development</h3>
+            <p data-i18n="skills.f.desc">Building responsive, well-structured, and user-focused interfaces with clean markup, scalable styling, and maintainable front-end architecture.</p>
+          </div>
+          <div class="skills-right">
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fab fa-html5"></i></div>
+              <h4>HTML5 / CSS3</h4>
+              <p data-i18n="skills.f.i1">Building responsive and well-structured web pages with clean semantic markup.</p>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fab fa-js"></i></div>
+              <h4>JavaScript</h4>
+              <p data-i18n="skills.f.i2">Creating dynamic and interactive web experiences using modern JavaScript fundamentals.</p>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fab fa-react"></i></div>
+              <h4>React.js & Angular</h4>
+              <p data-i18n="skills.f.i3">Building reusable components and scalable single-page applications.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- UI & Styling Tab -->
+        <div class="skills-content" id="tab-ui">
+          <div class="skills-left">
+            <div class="skills-left-icon"><i class="fas fa-paint-brush"></i></div>
+            <h3 data-i18n="skills.u.title">UI & Styling</h3>
+            <p data-i18n="skills.u.desc">Turning modern designs into polished, accessible, and visually balanced interfaces that work smoothly across desktop, tablet, and mobile screens.</p>
+          </div>
+          <div class="skills-right">
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fas fa-wind"></i></div>
+              <h4>Tailwind CSS</h4>
+              <p data-i18n="skills.u.i1">Creating modern UI layouts with utility-first styling and clean responsive design.</p>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fas fa-mobile-alt"></i></div>
+              <h4>Responsive Design</h4>
+              <p data-i18n="skills.u.i2">Designing interfaces that adapt smoothly across desktop, tablet, and mobile screens.</p>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fab fa-figma"></i></div>
+              <h4>Figma to Code</h4>
+              <p data-i18n="skills.u.i3">Turning UI designs into accurate, clean, and reusable front-end implementations.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools Tab -->
+        <div class="skills-content" id="tab-tools">
+          <div class="skills-left">
+            <div class="skills-left-icon"><i class="fas fa-cogs"></i></div>
+            <h3 data-i18n="skills.t.title">Tools & Workflow</h3>
+            <p data-i18n="skills.t.desc">Utilizing industry-standard tools for version control, containerization, and efficient development processes.</p>
+          </div>
+          <div class="skills-right">
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fab fa-git-alt"></i></div>
+              <h4>Git & GitHub</h4>
+              <p data-i18n="skills.t.i1">Managing code versions and collaborating efficiently.</p>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fab fa-docker"></i></div>
+              <h4>Docker</h4>
+              <p data-i18n="skills.t.i2">Understanding basics of containerization for consistent environments.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Tab -->
+        <div class="skills-content" id="tab-learning">
+          <div class="skills-left">
+            <div class="skills-left-icon"><i class="fas fa-book-reader"></i></div>
+            <h3 data-i18n="skills.l.title">Learning Journey</h3>
+            <p data-i18n="skills.l.desc">Expanding my front-end background by learning more about backend concepts, APIs, and the full product flow behind real-world interfaces.</p>
+          </div>
+          <div class="skills-right">
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fas fa-database"></i></div>
+              <h4>Backend Fundamentals</h4>
+              <p data-i18n="skills.l.i1">Currently learning Node.js, Express, and MongoDB concepts.</p>
+            </div>
+            <div class="skill-item">
+              <div class="skill-item-icon"><i class="fas fa-network-wired"></i></div>
+              <h4>API Integration</h4>
+              <p data-i18n="skills.l.i2">Improving skills in working with APIs, asynchronous requests, and real project data flow.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <span class="section-subtitle" data-i18n="exp.subtitle">Career Path</span>
+      <h2 class="section-title" data-i18n="exp.title">Work Experience</h2>
+      <div class="exp-grid">
+        
+        <!-- Experience 1: Digilians -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-date">01/2026 – Present</span>
+            <div class="exp-company">Digilians - Digital Pioneers Program</div>
+            <div class="exp-role" data-i18n="exp.1.role">MERN Stack Web Developer Intern</div>
+          </div>
+          <div class="exp-body">
+            <div class="car-item">
+              <div class="car-title text-yellow"><i class="fas fa-exclamation-circle"></i> <span data-i18n="exp.ch">Challenge</span></div>
+              <div class="car-text" data-i18n="exp.1.ch">Support real-world React delivery with polished UI quality, accurate Figma implementation, and reliable API-driven user flows.</div>
+            </div>
+            <div class="car-item">
+              <div class="car-title text-blue"><i class="fas fa-tools"></i> <span data-i18n="exp.ac">Action</span></div>
+              <div class="car-text" data-i18n="exp.1.ac">Built responsive React pages, translated designs into production-ready components, integrated RESTful APIs, and contributed through Git-based collaboration.</div>
+            </div>
+            <div class="car-item">
+              <div class="car-title text-green"><i class="fas fa-check-circle"></i> <span data-i18n="exp.re">Result</span></div>
+              <div class="car-text" data-i18n="exp.1.re">Delivered clean, scalable front-end experiences with smoother data handling and better consistency across screens.</div>
+            </div>
+          </div>
+          <div class="exp-techs">
+            <span class="tech-pill"><i class="fab fa-react"></i> React.js</span>
+            <span class="tech-pill"><i class="fab fa-node"></i> Node.js</span>
+            <span class="tech-pill"><i class="fas fa-database"></i> MongoDB</span>
+          </div>
+        </div>
+
+        <!-- Experience 2: Route IT -->
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-date">08/2023 – 12/2023</span>
+            <div class="exp-company">Route IT Training Center</div>
+            <div class="exp-role" data-i18n="exp.2.role">Front-End Developer Trainee</div>
+          </div>
+          <div class="exp-body">
+            <div class="car-item">
+              <div class="car-title text-yellow"><i class="fas fa-exclamation-circle"></i> <span data-i18n="exp.ch">Challenge</span></div>
+              <div class="car-text" data-i18n="exp.2.ch">Build strong front-end foundations while turning training tasks into responsive and reusable web interfaces that feel like real product work.</div>
+            </div>
+            <div class="car-item">
+              <div class="car-title text-blue"><i class="fas fa-tools"></i> <span data-i18n="exp.ac">Action</span></div>
+              <div class="car-text" data-i18n="exp.2.ac">Developed responsive pages with HTML, CSS, JavaScript, and React, worked on reusable components, and connected APIs for dynamic content rendering.</div>
+            </div>
+            <div class="car-item">
+              <div class="car-title text-green"><i class="fas fa-check-circle"></i> <span data-i18n="exp.re">Result</span></div>
+              <div class="car-text" data-i18n="exp.2.re">Strengthened core UI implementation skills, improved component reusability, and delivered better structured front-end solutions across multiple training projects.</div>
+            </div>
+          </div>
+          <div class="exp-techs">
+            <span class="tech-pill"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="tech-pill"><i class="fab fa-css3"></i> CSS3</span>
+            <span class="tech-pill"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="tech-pill"><i class="fab fa-react"></i> React.js</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <span class="section-subtitle" data-i18n="srv.subtitle">What I Do</span>
+      <h2 class="section-title" data-i18n="srv.title">Services</h2>
+      
+      <div class="services-grid">
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-code"></i></div>
+          <h3 class="srv-title" data-i18n="srv.1.title">Front-End Development</h3>
+          <p class="srv-desc" data-i18n="srv.1.desc">Building clean, responsive, and user-friendly web interfaces with modern front-end technologies.</p>
+          <div class="srv-pills">
+            <span class="srv-pill"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="srv-pill"><i class="fab fa-css3"></i> CSS3</span>
+            <span class="srv-pill"><i class="fab fa-js"></i> JavaScript</span>
+          </div>
+        </div>
+        
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fab fa-react"></i></div>
+          <h3 class="srv-title" data-i18n="srv.2.title">React Applications</h3>
+          <p class="srv-desc" data-i18n="srv.2.desc">Developing scalable single-page applications using reusable React components and structured code.</p>
+          <div class="srv-pills">
+            <span class="srv-pill"><i class="fab fa-react"></i> React.js</span>
+            <span class="srv-pill"><i class="fas fa-layer-group"></i> SPA</span>
+            <span class="srv-pill"><i class="fas fa-cubes"></i> Components</span>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-laptop"></i></div>
+          <h3 class="srv-title" data-i18n="srv.3.title">Responsive UI</h3>
+          <p class="srv-desc" data-i18n="srv.3.desc">Turning designs into accurate, responsive, and accessible interfaces for all screen sizes.</p>
+          <div class="srv-pills">
+            <span class="srv-pill"><i class="fas fa-mobile-alt"></i> Responsive</span>
+            <span class="srv-pill"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+            <span class="srv-pill"><i class="fas fa-wind"></i> Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-plug"></i></div>
+          <h3 class="srv-title" data-i18n="srv.4.title">API Integration</h3>
+          <p class="srv-desc" data-i18n="srv.4.desc">Connecting front-end applications with RESTful APIs and handling dynamic data smoothly.</p>
+          <div class="srv-pills">
+            <span class="srv-pill"><i class="fas fa-network-wired"></i> REST APIs</span>
+            <span class="srv-pill"><i class="fas fa-exchange-alt"></i> Axios</span>
+            <span class="srv-pill"><i class="fas fa-database"></i> Async Data</span>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fab fa-figma"></i></div>
+          <h3 class="srv-title" data-i18n="srv.5.title">Figma to Code</h3>
+          <p class="srv-desc" data-i18n="srv.5.desc">Converting modern UI designs into pixel-accurate, maintainable front-end code.</p>
+          <div class="srv-pills">
+            <span class="srv-pill"><i class="fab fa-figma"></i> Figma</span>
+            <span class="srv-pill"><i class="fas fa-paint-brush"></i> UI Styling</span>
+            <span class="srv-pill"><i class="fas fa-code"></i> Clean Code</span>
+          </div>
+        </div>
+
+        <div class="srv-card">
+          <div class="srv-icon"><i class="fas fa-tachometer-alt"></i></div>
+          <h3 class="srv-title" data-i18n="srv.6.title">Performance Opt.</h3>
+          <p class="srv-desc" data-i18n="srv.6.desc">Improving loading speed, responsiveness, and overall front-end performance for better UX.</p>
+          <div class="srv-pills">
+            <span class="srv-pill"><i class="fas fa-bolt"></i> Optimization</span>
+            <span class="srv-pill"><i class="fas fa-universal-access"></i> Accessibility</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Open Pricing Page Button -->
+      <div style="text-align: center; margin-top: 3rem;">
+        <button onclick="togglePricingView(true)" class="btn-primary" style="padding: 0.8rem 2rem; font-size: 1rem;" data-i18n="srv.btn">View Pricing Plans</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <span class="section-subtitle" data-i18n="proj.subtitle">My Portfolio</span>
+      <h2 class="section-title" data-i18n="proj.title">Featured Projects</h2>
+      
+      <div class="proj-grid">
+        <!-- Project 1 -->
+        <div class="proj-card">
+          <div class="proj-img-wrap">
+            <img src="/images/Neon Retro Stars Marketing Mockup Website Instagram Post (1).png" alt="AI ProKid Mockup" />
+          </div>
+          <div class="proj-body">
+            <div class="proj-header">
+              <h3 class="proj-title">AI ProKid System</h3>
+              <div class="proj-links">
+                <!-- User's GitHub link for Project 1 -->
+                <a href="https://github.com/sara-hussien/AI-ProKid-Project" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                <a href="#" class="proj-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <p class="proj-desc" data-i18n="proj.1.desc">An interactive AI-powered platform teaching programming to kids. Features structured courses, quizzes, automated evaluations, and a parent dashboard.</p>
+            <div class="proj-tech">
+              <span>Angular</span><span>TypeScript</span><span>REST APIs</span><span>AI Auth</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="proj-card">
+          <div class="proj-img-wrap">
+            <img src="/images/Neon Retro Stars Marketing Mockup Website Instagram Post (2).png" alt="E-Commerce Mockup" />
+          </div>
+          <div class="proj-body">
+            <div class="proj-header">
+              <h3 class="proj-title">E-Commerce Platform</h3>
+              <div class="proj-links">
+                <!-- User's GitHub link for Project 2 -->
+                <a href="https://github.com/sara-hussien/E-Commerce-Platform" target="_blank" class="proj-link" title="GitHub Repo"><i class="fab fa-github"></i></a>
+                <a href="#" class="proj-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <p class="proj-desc" data-i18n="proj.2.desc">A responsive, high-performance e-commerce website with product catalog, cart management, and Visa payment gateway integration.</p>
+            <div class="proj-tech">
+              <span>Angular</span><span>TypeScript</span><span>Payment Gateway</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact">
+    <div class="container">
+      <span class="section-subtitle" data-i18n="contact.subtitle">Get In Touch</span>
+      <h2 class="section-title" data-i18n="contact.title">Contact Me</h2>
+      
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <p data-i18n="contact.desc">Have a project in mind or want to discuss an opportunity? Fill out the form or reach me via email or phone.</p>
+          
+          <!-- Interactive Email Link -->
+          <a href="mailto:sarahussienn223@gmail.com" class="c-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <h4 data-i18n="contact.email">Email</h4>
+              <p>sarahussienn223@gmail.com</p>
+            </div>
+          </a>
+          
+          <!-- Interactive Phone Link -->
+          <a href="tel:+201028389954" class="c-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <h4 data-i18n="contact.phone">Phone</h4>
+              <p>+20 102 838 9954</p>
+            </div>
+          </a>
+
+          <!-- Location (Non-clickable, but keeps the same structure) -->
+          <div class="c-item" style="cursor: default;">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4 data-i18n="contact.loc">Location</h4>
+              <p>Cairo, Egypt</p>
+            </div>
+          </div>
+        </div>
+        
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Message Sent!');">
+          <div class="form-group">
+            <label data-i18n="form.name">Name</label>
+            <input type="text" class="form-control" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.email">Email</label>
+            <input type="email" class="form-control" required placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.msg">Message</label>
+            <textarea class="form-control" required placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;"><i class="fas fa-paper-plane"></i> <span data-i18n="form.btn">Send Message</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div> <!-- END MAIN VIEW -->
+
+<!-- PRICING PAGE (SIMULATED) -->
+<div id="pricing-view">
+  <div class="container" style="text-align: center; margin-bottom: 3rem;">
+    <button onclick="togglePricingView(false)" class="btn-outline" style="margin-bottom: 2rem;"><i class="fas fa-arrow-left"></i> <span data-i18n="price.back">Back to Home</span></button>
+    <span class="section-subtitle" data-i18n="price.subtitle">Transparent Pricing</span>
+    <h2 class="section-title" style="margin-bottom: 1rem;" data-i18n="price.title">Choose Your Plan</h2>
+    <p style="color:var(--text-muted); max-width: 600px; margin: 0 auto;" data-i18n="price.desc">No hidden fees. Every plan is scoped to deliver real value — from a simple landing page to a full front-end experience.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <!-- Basic -->
+    <div class="price-card">
+      <div class="price-header">
+        <h3 class="price-name">Basic</h3>
+        <div class="price-val">$5-20 <span>/project</span></div>
+      </div>
+      <ul class="price-features">
+        <li><i class="fas fa-check"></i> Up to 3-6 Pages</li>
+        <li><i class="fas fa-check"></i> Responsive Design</li>
+        <li><i class="fas fa-check"></i> Contact Form</li>
+        <li class="disabled"><i class="fas fa-times"></i> Database Integration</li>
+      </ul>
+      <button onclick="togglePricingView(false); window.location.hash='#contact';" class="btn-outline" style="width:100%; text-align:center;">Get Started</button>
+    </div>
+    
+    <!-- Balance -->
+    <div class="price-card popular">
+      <div class="price-header">
+        <h3 class="price-name">Balance</h3>
+        <div class="price-val">$40-70 <span>/project</span></div>
+      </div>
+      <ul class="price-features">
+        <li><i class="fas fa-check"></i> Up to 10 Pages</li>
+        <li><i class="fas fa-check"></i> Everything in Basic</li>
+        <li><i class="fas fa-check"></i> Database Integration</li>
+        <li><i class="fas fa-check"></i> API Development</li>
+      </ul>
+      <button onclick="togglePricingView(false); window.location.hash='#contact';" class="btn-primary" style="width:100%; text-align:center;">Get Started</button>
+    </div>
+
+    <!-- PRO -->
+    <div class="price-card">
+      <div class="price-header">
+        <h3 class="price-name">PRO</h3>
+        <div class="price-val">$80-100 <span>/project</span></div>
+      </div>
+      <ul class="price-features">
+        <li><i class="fas fa-check"></i> Unlimited Pages</li>
+        <li><i class="fas fa-check"></i> RESTful API Integration</li>
+        <li><i class="fas fa-check"></i> Admin Dashboard UI</li>
+        <li><i class="fas fa-check"></i> Performance Optimization</li>
+      </ul>
+      <button onclick="togglePricingView(false); window.location.hash='#contact';" class="btn-outline" style="width:100%; text-align:center;">Get Started</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Sara Hussien. <span data-i18n="footer.rights">All Rights Reserved. | Frontend Developer</span></p>
+  </div>
+</footer>
+
+<script>
+  // --- Active Nav Links via Scroll Spy ---
+  const sections = document.querySelectorAll("section[id]");
+  window.addEventListener("scroll", () => {
+    let scrollY = window.pageYOffset;
+    sections.forEach(current => {
+      const sectionHeight = current.offsetHeight;
+      const sectionTop = current.offsetTop - 120; // Offset for navbar
+      const sectionId = current.getAttribute("id");
+
+      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+        document.querySelectorAll(".nav-links a").forEach(a => {
+          a.classList.remove("active");
+          if (a.getAttribute("href") === "#" + sectionId) {
+            a.classList.add("active");
+          }
+        });
+      }
+    });
+  });
+
+  // --- Skills Tab Logic ---
+  function openSkillTab(tabId, btn) {
+    document.querySelectorAll('.skills-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // --- Pricing Page Toggle ---
+  function togglePricingView(showPricing) {
+    const mainView = document.getElementById('main-view');
+    const pricingView = document.getElementById('pricing-view');
+    if (showPricing) {
+      mainView.style.display = 'none';
+      pricingView.style.display = 'block';
+      window.scrollTo(0,0);
+    } else {
+      mainView.style.display = 'block';
+      pricingView.style.display = 'none';
+      window.scrollTo(0,0);
+    }
+  }
+
+  // --- Theme Toggle ---
+  function toggleTheme() {
+    document.body.classList.toggle('light-mode');
+    const icon = document.getElementById('theme-icon');
+    if (document.body.classList.contains('light-mode')) {
+      icon.classList.remove('fa-moon');
+      icon.classList.add('fa-sun');
+    } else {
+      icon.classList.remove('fa-sun');
+      icon.classList.add('fa-moon');
+    }
+  }
+
+  // --- I18N Language Translation Engine ---
+  let currentLang = 'en';
+  
+  const translations = {
+    en: {
+      "nav.home": "Home", "nav.about": "About", "nav.skills": "Skills", "nav.experience": "Experience", "nav.services": "Services", "nav.projects": "Projects",
+      "hero.subtitle": "Welcome to my portfolio", "hero.title": "Hi, I'm <span>Sara Hussien</span>", "hero.desc": "A passionate Frontend Developer based in Cairo, Egypt. Specializing in component-based architecture, modern frameworks like Angular and React.js, and crafting exceptional digital experiences.", "hero.btn1": "<i class='fas fa-download'></i> Download CV", "hero.btn2": "Contact Me",
+      "about.subtitle": "Get to know me", "about.title": "About Me", "about.p1": "I am a Frontend Developer with strong experience building responsive, user-friendly web applications using HTML, CSS, JavaScript, Angular, and React.js.", "about.p2": "I am highly proficient in component-based architecture, state management, and clean code practices. I am deeply passionate about delivering high-quality user interfaces that meet modern web standards and leverage advanced performance optimization techniques.", "about.stat1": "Years Coding", "about.stat2": "Project Grade",
+      "skills.subtitle": "My Tech Arsenal", "skills.title": "Technical Skills", "skills.tab1": "Frontend", "skills.tab2": "UI & Styling", "skills.tab3": "Tools", "skills.tab4": "Learning",
+      "skills.f.title": "Frontend Development", "skills.f.desc": "Building responsive, well-structured, and user-focused interfaces with clean markup, scalable styling, and maintainable front-end architecture.", "skills.f.i1": "Building responsive and well-structured web pages with clean semantic markup.", "skills.f.i2": "Creating dynamic and interactive web experiences using modern JavaScript fundamentals.", "skills.f.i3": "Building reusable components and scalable single-page applications.",
+      "skills.u.title": "UI & Styling", "skills.u.desc": "Turning modern designs into polished, accessible, and visually balanced interfaces that work smoothly across desktop, tablet, and mobile screens.", "skills.u.i1": "Creating modern UI layouts with utility-first styling and clean responsive design.", "skills.u.i2": "Designing interfaces that adapt smoothly across desktop, tablet, and mobile screens.", "skills.u.i3": "Turning UI designs into accurate, clean, and reusable front-end implementations.",
+      "skills.t.title": "Tools & Workflow", "skills.t.desc": "Utilizing industry-standard tools for version control, containerization, and efficient development processes.", "skills.t.i1": "Managing code versions and collaborating efficiently.", "skills.t.i2": "Understanding basics of containerization for consistent environments.",
+      "skills.l.title": "Learning Journey", "skills.l.desc": "Expanding my front-end background by learning more about backend concepts, APIs, and the full product flow behind real-world interfaces.", "skills.l.i1": "Currently learning Node.js, Express, and MongoDB concepts.", "skills.l.i2": "Improving skills in working with APIs, asynchronous requests, and real project data flow.",
+      "exp.subtitle": "Career Path", "exp.title": "Work Experience", "exp.ch": "Challenge", "exp.ac": "Action", "exp.re": "Result",
+      "exp.1.role": "MERN Stack Web Developer Intern", "exp.1.ch": "Support real-world React delivery with polished UI quality, accurate Figma implementation, and reliable API-driven user flows.", "exp.1.ac": "Built responsive React pages, translated designs into production-ready components, integrated RESTful APIs, and contributed through Git-based collaboration.", "exp.1.re": "Delivered clean, scalable front-end experiences with smoother data handling and better consistency across screens.",
+      "exp.2.role": "Front-End Developer Trainee", "exp.2.ch": "Build strong front-end foundations while turning training tasks into responsive and reusable web interfaces that feel like real product work.", "exp.2.ac": "Developed responsive pages with HTML, CSS, JavaScript, and React, worked on reusable components, and connected APIs for dynamic content rendering.", "exp.2.re": "Strengthened core UI implementation skills, improved component reusability, and delivered better structured front-end solutions across multiple training projects.",
+      "srv.subtitle": "What I Do", "srv.title": "Services", "srv.btn": "View Pricing Plans",
+      "srv.1.title": "Front-End Development", "srv.1.desc": "Building clean, responsive, and user-friendly web interfaces with modern front-end technologies.",
+      "srv.2.title": "React Applications", "srv.2.desc": "Developing scalable single-page applications using reusable React components and structured code.",
+      "srv.3.title": "Responsive UI", "srv.3.desc": "Turning designs into accurate, responsive, and accessible interfaces for all screen sizes.",
+      "srv.4.title": "API Integration", "srv.4.desc": "Connecting front-end applications with RESTful APIs and handling dynamic data smoothly.",
+      "srv.5.title": "Figma to Code", "srv.5.desc": "Converting modern UI designs into pixel-accurate, maintainable front-end code.",
+      "srv.6.title": "Performance Opt.", "srv.6.desc": "Improving loading speed, responsiveness, and overall front-end performance for better UX.",
+      "proj.subtitle": "My Portfolio", "proj.title": "Featured Projects",
+      "proj.1.desc": "An interactive AI-powered platform teaching programming to kids. Features structured courses, quizzes, automated evaluations, and a parent dashboard.",
+      "proj.2.desc": "A responsive, high-performance e-commerce website with product catalog, cart management, and Visa payment gateway integration.",
+      "contact.subtitle": "Get In Touch", "contact.title": "Contact Me", "contact.desc": "Have a project in mind or want to discuss an opportunity? Fill out the form or reach me via email or phone.",
+      "contact.email": "Email", "contact.phone": "Phone", "contact.loc": "Location",
+      "form.name": "Name", "form.email": "Email", "form.msg": "Message", "form.btn": "Send Message",
+      "price.back": "Back to Home", "price.subtitle": "Transparent Pricing", "price.title": "Choose Your Plan", "price.desc": "No hidden fees. Every plan is scoped to deliver real value — from a simple landing page to a full front-end experience.",
+      "footer.rights": "All Rights Reserved. | Frontend Developer"
+    },
+    ar: {
+      "nav.home": "الرئيسية", "nav.about": "عني", "nav.skills": "المهارات", "nav.experience": "الخبرة", "nav.services": "الخدمات", "nav.projects": "المشاريع",
+      "hero.subtitle": "مرحباً بك في معرض أعمالي", "hero.title": "مرحباً، أنا <span>سارة حسين</span>", "hero.desc": "مطور واجهات أمامية شغوفة مقرها في القاهرة، مصر. متخصصة في بنية المكونات، والأطر الحديثة مثل Angular و React.js، وصياغة تجارب رقمية استثنائية.", "hero.btn1": "<i class='fas fa-download'></i> تحميل السيرة الذاتية", "hero.btn2": "اتصل بي",
+      "about.subtitle": "تعرف علي", "about.title": "نبذة عني", "about.p1": "أنا مطور واجهات أمامية أمتلك خبرة قوية في بناء تطبيقات ويب متجاوبة وسهلة الاستخدام باستخدام HTML و CSS و JavaScript و Angular و React.js.", "about.p2": "لدي كفاءة عالية في بنية المكونات وإدارة الحالة وممارسات الكود النظيف. شغوفة بتقديم واجهات مستخدم عالية الجودة تلبي معايير الويب الحديثة وتستفيد من تقنيات تحسين الأداء المتقدمة.", "about.stat1": "سنوات برمجة", "about.stat2": "تقييم التخرج",
+      "skills.subtitle": "ترسانتي التقنية", "skills.title": "المهارات الفنية", "skills.tab1": "الواجهة الأمامية", "skills.tab2": "التصميم والواجهة", "skills.tab3": "الأدوات", "skills.tab4": "التعلم",
+      "skills.f.title": "تطوير الواجهات الأمامية", "skills.f.desc": "بناء واجهات متجاوبة ومنظمة تركز على المستخدم مع كود نظيف وتصميم قابل للتوسع وهيكلة قوية للواجهة الأمامية.", "skills.f.i1": "بناء صفحات ويب متجاوبة ومهيكلة جيدًا بكود دلالي نظيف.", "skills.f.i2": "إنشاء تجارب ويب ديناميكية وتفاعلية باستخدام أساسيات جافا سكريبت الحديثة.", "skills.f.i3": "بناء مكونات قابلة لإعادة الاستخدام وتطبيقات صفحة واحدة قابلة للتوسع.",
+      "skills.u.title": "التصميم والواجهة", "skills.u.desc": "تحويل التصميمات الحديثة إلى واجهات مصقولة وسهلة الاستخدام ومتوازنة بصريًا تعمل بسلاسة عبر أجهزة الكمبيوتر والأجهزة اللوحية والهواتف الذكية.", "skills.u.i1": "إنشاء تخطيطات حديثة لواجهة المستخدم مع تصميم متجاوب ونظيف.", "skills.u.i2": "تصميم واجهات تتكيف بسلاسة عبر الشاشات المختلفة.", "skills.u.i3": "تحويل تصميمات واجهة المستخدم إلى أكواد نظيفة ودقيقة.",
+      "skills.t.title": "الأدوات وسير العمل", "skills.t.desc": "استخدام أدوات متوافقة مع معايير الصناعة للتحكم في الإصدار وعمليات التطوير الفعالة.", "skills.t.i1": "إدارة إصدارات الكود والتعاون بفعالية.", "skills.t.i2": "فهم أساسيات النقل بالحاويات لبيئات عمل متسقة.",
+      "skills.l.title": "رحلة التعلم", "skills.l.desc": "توسيع خلفيتي في الواجهة الأمامية من خلال تعلم المزيد عن مفاهيم الخلفية وواجهات برمجة التطبيقات (APIs).", "skills.l.i1": "أتعلم حاليًا مفاهيم Node.js و Express و MongoDB.", "skills.l.i2": "تحسين المهارات في العمل مع واجهات برمجة التطبيقات والبيانات الحقيقية للمشاريع.",
+      "exp.subtitle": "مسيرتي المهنية", "exp.title": "الخبرة العملية", "exp.ch": "التحدي", "exp.ac": "الإجراء", "exp.re": "النتيجة",
+      "exp.1.role": "متدربة تطوير الويب MERN Stack", "exp.1.ch": "دعم تسليم تطبيقات React حقيقية بجودة واجهة مستخدم مصقولة وتنفيذ دقيق لتصميم Figma وتدفق بيانات موثوق.", "exp.1.ac": "بناء صفحات React متجاوبة، وترجمة التصميمات إلى مكونات جاهزة للإنتاج، ودمج واجهات برمجة التطبيقات.", "exp.1.re": "تقديم تجارب واجهة أمامية نظيفة وقابلة للتطوير مع معالجة أسهل للبيانات وتناسق أفضل عبر الشاشات.",
+      "exp.2.role": "متدربة تطوير الواجهات الأمامية", "exp.2.ch": "بناء أسس قوية للواجهة الأمامية مع تحويل مهام التدريب إلى واجهات ويب متجاوبة تبدو كمنتج حقيقي.", "exp.2.ac": "تطوير صفحات متجاوبة باستخدام HTML و CSS و JS و React، والعمل على مكونات قابلة لإعادة الاستخدام.", "exp.2.re": "تعزيز مهارات تنفيذ واجهة المستخدم الأساسية وتحسين إمكانية إعادة استخدام المكونات.",
+      "srv.subtitle": "ماذا أفعل", "srv.title": "الخدمات", "srv.btn": "عرض خطط الأسعار",
+      "srv.1.title": "تطوير الواجهات الأمامية", "srv.1.desc": "بناء واجهات ويب نظيفة ومتجاوبة وسهلة الاستخدام باستخدام تقنيات الواجهة الأمامية الحديثة.",
+      "srv.2.title": "تطبيقات React", "srv.2.desc": "تطوير تطبيقات صفحة واحدة قابلة للتطوير باستخدام مكونات React قابلة لإعادة الاستخدام.",
+      "srv.3.title": "تنفيذ واجهة متجاوبة", "srv.3.desc": "تحويل التصميمات إلى واجهات دقيقة ومتجاوبة ويمكن الوصول إليها لجميع أحجام الشاشات.",
+      "srv.4.title": "دمج واجهات برمجة التطبيقات", "srv.4.desc": "ربط التطبيقات الأمامية مع RESTful APIs والتعامل مع البيانات الديناميكية بسلاسة.",
+      "srv.5.title": "من Figma إلى كود", "srv.5.desc": "تحويل تصميمات الواجهة الحديثة إلى كود واجهة أمامية دقيق وقابل للصيانة.",
+      "srv.6.title": "تحسين الأداء", "srv.6.desc": "تحسين سرعة التحميل والاستجابة والأداء العام لتجربة مستخدم أفضل.",
+      "proj.subtitle": "معرض أعمالي", "proj.title": "المشاريع المميزة",
+      "proj.1.desc": "منصة تفاعلية مدعومة بالذكاء الاصطناعي لتعليم البرمجة للأطفال. تحتوي على دورات وتقييمات آلية ولوحة معلومات للآباء.",
+      "proj.2.desc": "موقع تجارة إلكترونية متجاوب وعالي الأداء مع كتالوج للمنتجات وإدارة السلة ودمج بوابة دفع Visa.",
+      "contact.subtitle": "ابق على تواصل", "contact.title": "اتصل بي", "contact.desc": "هل لديك مشروع في ذهنك أو تريد مناقشة فرصة؟ املأ النموذج أو تواصل معي عبر البريد أو الهاتف.",
+      "contact.email": "البريد", "contact.phone": "الهاتف", "contact.loc": "الموقع",
+      "form.name": "الاسم", "form.email": "البريد الإلكتروني", "form.msg": "الرسالة", "form.btn": "إرسال الرسالة",
+      "price.back": "العودة للرئيسية", "price.subtitle": "أسعار شفافة", "price.title": "اختر خطتك", "price.desc": "لا توجد رسوم خفية. يتم تحديد نطاق كل خطة لتقديم قيمة حقيقية - من صفحة هبوط بسيطة إلى تجربة واجهة أمامية كاملة.",
+      "footer.rights": "جميع الحقوق محفوظة. | مطور واجهات أمامية"
+    }
+  };
+
+  function toggleLanguage() {
+    currentLang = currentLang === 'en' ? 'ar' : 'en';
+    const langBtn = document.getElementById('lang-btn');
+    const htmlEl = document.documentElement;
+
+    if (currentLang === 'ar') {
+      htmlEl.setAttribute('dir', 'rtl');
+      langBtn.innerText = 'EN';
+    } else {
+      htmlEl.setAttribute('dir', 'ltr');
+      langBtn.innerText = 'AR';
+    }
+
+    // Apply translations
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[currentLang][key]) {
+        el.innerHTML = translations[currentLang][key];
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
